@@ -1,0 +1,18 @@
+# 1. Создаём файл с алиасами
+cat > ~/.flask_aliases << 'EOF'
+# 🚀 Алиасы для SRS Quality Checker
+alias venv-new='python3 -m venv venv'
+alias venv='source venv/bin/activate'
+alias venv-deactivate='deactivate'
+alias frun='flask run'
+alias fdebug='flask run --debugger --reload'
+alias finstall='pip install -r requirements.txt'
+alias ftest='pytest tests/ -v'
+alias ffreeze='pip freeze > requirements.txt'
+EOF
+
+# 2. Подключаем его в ~/.bashrc (один раз)
+echo -e "\n# Подключаем алиасы Flask\n[ -f ~/.flask_aliases ] && source ~/.flask_aliases" >> ~/.bashrc
+
+# 3. Применяем
+source ~/.bashrc
