@@ -1,5 +1,5 @@
 # 1. Создаём файл с алиасами
-cat > ~/.flask_aliases << 'EOF'
+cat > ~/.bsrc << 'EOF'
 # 🚀 Алиасы для SRS Quality Checker
 alias venv-new='python3 -m venv venv'
 alias venv='source venv/bin/activate'

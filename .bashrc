@@ -1,0 +1,8 @@
+alias venv-new='python3 -m venv venv'
+alias venv='source venv/bin/activate'
+alias venv-deactivate='deactivate'
+alias frun='flask run'
+alias fdebug='flask run --debugger --reload'
+alias finstall='pip install -r requirements.txt'
+alias ftest='pytest tests/ -v'
+alias ffreeze='pip freeze > requirements.txt'
