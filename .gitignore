@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ============================================
 # Python
 # ============================================
@@ -115,3 +116,36 @@ htmlcov/
 # ============================================
 # Раскомментируйте, если НЕ хотите коммитить церемонии:
 # docs/ceremonies/daily_self_check.md
+=======
+# Python
+__pycache__/
+*.py[cod]
+*.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
