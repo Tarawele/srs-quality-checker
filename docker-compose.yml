@@ -6,12 +6,10 @@ services:
     image: postgres:15-alpine
     container_name: srs_db
     restart: always
-    environment:
-      POSTGRES_USER: srs_user
-      POSTGRES_PASSWORD: srs_password # (We will secure this in Phase 2)
-      POSTGRES_DB: srs_db
+    env_file:
+      - .env  # ✅ NEW: Read secrets from the .env file instead of hardcoding
     volumes:
-      - pgdata:/var/lib/postgresql/data # This saves your data even if the container dies
+      - pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U srs_user -d srs_db"]
       interval: 10s
@@ -23,16 +21,13 @@ services:
     build: .
     container_name: srs_app
     restart: always
-    environment:
-      FLASK_ENV: production
-      # This tells Flask how to find the hidden database vault
-      DATABASE_URL: postgresql+psycopg://srs_user:srs_password@db:5432/srs_db
+    env_file:
+      - .env  # ✅ NEW: Read secrets from the .env file instead of hardcoding
     ports:
-      - "5000:5000" # Only the web app is allowed to face the internet
+      - "5000:5000"
     depends_on:
       db:
-        condition: service_healthy # Wait for the DB to be 100% ready before starting
-    # (Enterprise Immutability: The code is now baked inside the image!)
+        condition: service_healthy
 
 volumes:
-  pgdata: # This is the physical hard drive space for your database
+  pgdata:
