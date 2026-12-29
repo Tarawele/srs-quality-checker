@@ -10,7 +10,7 @@ def health_check():
     return jsonify({
         "status": "ok",
         "message": "SRS Quality Checker is running",
-        "version": "1.0"
+        "version": "1.2"
     }), 200
 
 @main.route('/db-check')
