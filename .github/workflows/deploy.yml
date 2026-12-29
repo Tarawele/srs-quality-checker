@@ -1,31 +1,26 @@
-name: Deploy to VPS -aG
+name: Deploy to VPS
 
-# WHEN to run the automation
 on:
   push:
     branches:
-      - main  # Only run when you push to the 'main' branch
+      - main  # ✅ MUST MATCH YOUR LOCAL BRANCH
 
-# WHAT to do
 jobs:
   deploy:
-    runs-on: ubuntu-latest  # GitHub provides a temporary Ubuntu machine to run this
+    runs-on: ubuntu-latest
     
     steps:
-      # Step 1: Download your code from GitHub
       - name: Checkout code
         uses: actions/checkout@v3
       
-      # Step 2: Connect to your VPS and run commands
       - name: Deploy to VPS via SSH
-        uses: appleboy/ssh-action@master
+        uses: appleboy/ssh-action@v1.0.0
         with:
-          host: ${{ secrets.VPS_HOST }}          # Your VPS IP (from GitHub Secrets)
-          username: ${{ secrets.VPS_USER }}      # Your VPS username (from GitHub Secrets)
-          key: ${{ secrets.VPS_SSH_KEY }}        # Your private SSH key (from GitHub Secrets)
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
           script: |
-            # These commands run ON YOUR VPS, not on GitHub's machine
             cd /home/srs/srs-quality-checker
-            git pull origin main
-            sudo docker-compose down
-            sudo docker-compose up -d --build
+            git pull origin main  # ✅ MUST MATCH YOUR LOCAL BRANCH
+            docker-compose down   # ✅ NO SUDO HERE
+            docker-compose up -d --build # ✅ NO SUDO HERE
