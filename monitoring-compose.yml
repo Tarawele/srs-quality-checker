@@ -7,7 +7,7 @@ services:
     image: gcr.io/cadvisor/cadvisor:latest
     container_name: cadvisor
     restart: always
-    ports:
+    # ports:
       # - "8080:8080"
     volumes:
       - /:/rootfs:ro
@@ -20,7 +20,7 @@ services:
     image: louislam/uptime-kuma:1
     container_name: uptime-kuma
     restart: always
-    ports:
+    # ports:
       # - "3001:3001"
     volumes:
       - kuma-data:/app/data
