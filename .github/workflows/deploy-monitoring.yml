@@ -1,0 +1,29 @@
+name: Deploy Monitoring Stack
+
+# WHEN to run: Only when monitoring-compose.yml changes
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'monitoring-compose.yml'  # ✅ The magic filter
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Deploy Monitoring to VPS
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            cd /home/srs/srs-quality-checker
+            git pull origin main
+            # Only start the monitoring stack, don't touch the app
+            docker-compose -f monitoring-compose.yml up -d
